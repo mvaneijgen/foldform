@@ -32,14 +32,17 @@
     <symbol id="i-x" viewBox="0 0 24 24"><path d="m6 6 12 12M18 6 6 18"/></symbol>
   </svg>
   <header class="topbar"><div class="topbar-inner">
-    <div class="brand"><img src="mark.svg" width="38" height="38" alt=""><span>Foldform</span></div>
-    <button class="guide-button" id="guide-open"><svg class="icon"><use href="#i-book"/></svg>Assembly guide</button>
+    <div class="brand">
+      <img src="mark.svg" width="38" height="38" alt="">
+      <h1>Foldform</h1>
+      <p class="brand-description">Cardboard box template generator</p>
+    </div>
+    <div class="topbar-actions">
+      <button class="guide-button" id="guide-open" aria-label="Assembly guide" title="Assembly guide"><svg class="icon" aria-hidden="true"><use href="#i-book"/></svg><span>Assembly guide</span></button>
+      <button class="primary" id="print-open"><svg class="icon" aria-hidden="true"><use href="#i-print"/></svg>Print template</button>
+    </div>
   </div></header>
   <main>
-    <div class="intro">
-      <div><h1>Box generator</h1><p>Design a one-piece cardboard box with double-thick walls.</p></div>
-      <button class="primary" id="print-open"><svg class="icon"><use href="#i-print"/></svg>Print template</button>
-    </div>
     <div class="workbench">
       <div class="sidebar">
         <section class="panel parameters" aria-labelledby="settings-title">
@@ -92,6 +95,7 @@
         </section>
       </div>
     </div>
+    <footer class="tool-version">Version 1.0</footer>
   </main>
   <dialog id="guide" aria-labelledby="guide-title"><div class="guide-heading"><h2 id="guide-title">Assembly guide</h2><button class="icon-button" id="guide-close" aria-label="Close guide"><svg class="icon"><use href="#i-x"/></svg></button></div>
     <ol class="guide-steps">

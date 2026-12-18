@@ -77,6 +77,7 @@
     const dimensions = byId("dimensions").checked;
     drawing.innerHTML = model ? window.BoxTemplate.renderTemplate(model,{ dimensions }) : "";
     byId("panel-dimensions").hidden = !model || !dimensions;
+    applyZoom();
   }
   function update() {
     const input = Object.fromEntries(fields.map(key => [key, byId(key).valueAsNumber]));
@@ -108,22 +109,29 @@
   }
   function applyZoom() {
     const factor = zoom / 100;
-    const limitX = Math.max(0,(factor - 1) * area.clientWidth / 2);
-    const limitY = Math.max(0,(factor - 1) * area.clientHeight / 2);
+    const frame = drawing.firstElementChild?.viewBox.baseVal;
+    const width = drawing.clientWidth;
+    const height = drawing.clientHeight;
+    const scale = frame?.width > 0 && frame.height > 0
+      ? factor * Math.min(width / frame.width, height / frame.height)
+      : 0;
+    const limitX = scale ? Math.max(0, (frame.width * scale - width) / 2) : 0;
+    const limitY = scale ? Math.max(0, (frame.height * scale - height) / 2) : 0;
     panX = Math.min(limitX, Math.max(-limitX, panX));
     panY = Math.min(limitY, Math.max(-limitY, panY));
     drawing.style.transform = "translate(" + panX + "px," + panY + "px) scale(" + factor + ")";
     byId("zoom-level").textContent = zoom + "%";
-    byId("zoom-out").disabled = zoom <= 50;
-    byId("zoom-in").disabled = zoom >= 300;
-    area.classList.toggle("zoomed", zoom > 100);
+    byId("zoom-out").disabled = !model || zoom <= 50;
+    byId("zoom-in").disabled = !model || zoom >= 300;
+    byId("fit").disabled = !model;
+    area.classList.toggle("zoomed", zoom > 100 && (limitX > 0 || limitY > 0));
   }
   function fit() { zoom = 100; panX = 0; panY = 0; applyZoom(); }
   byId("zoom-out").addEventListener("click", () => { zoom -= 25; applyZoom(); });
   byId("zoom-in").addEventListener("click", () => { zoom += 25; applyZoom(); });
   byId("fit").addEventListener("click", fit);
   area.addEventListener("pointerdown", event => {
-    if (zoom <= 100 || event.button !== 0 || event.target.closest(".zoom-tools")) return;
+    if (!area.classList.contains("zoomed") || event.button !== 0 || event.target.closest(".zoom-tools")) return;
     drag = { id:event.pointerId, x:event.clientX - panX, y:event.clientY - panY };
     area.setPointerCapture(event.pointerId);
     area.classList.add("dragging");
@@ -134,7 +142,7 @@
   });
   area.addEventListener("lostpointercapture", () => { drag = null; area.classList.remove("dragging"); });
   area.addEventListener("keydown", event => {
-    if (zoom <= 100 || event.target !== area || !event.key.startsWith("Arrow")) return;
+    if (!area.classList.contains("zoomed") || event.target !== area || !event.key.startsWith("Arrow")) return;
     event.preventDefault();
     if (event.key === "ArrowUp") panY += 24;
     if (event.key === "ArrowDown") panY -= 24;
@@ -151,7 +159,7 @@
     const preview = byId("preview");
     preview.classList.toggle("expanded", on);
     document.body.classList.toggle("has-expanded",on);
-    for (const element of [document.querySelector(".topbar"),document.querySelector(".intro"),document.querySelector(".sidebar"),document.querySelector(".result-strip"),byId("panel-dimensions")]) element.inert = on;
+    for (const element of document.querySelectorAll(".topbar, .sidebar, .result-strip, #panel-dimensions, .tool-version")) element.inert = on;
     if (on) { preview.setAttribute("role","dialog"); preview.setAttribute("aria-modal","true"); }
     else { preview.removeAttribute("role"); preview.removeAttribute("aria-modal"); }
     byId("expand").setAttribute("aria-pressed",String(on));
@@ -171,5 +179,5 @@
   });
   selectPreset(defaults.thickness);
   update();
-  fit();
+  new ResizeObserver(applyZoom).observe(drawing);
 })();

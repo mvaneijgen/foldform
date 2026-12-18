@@ -16,6 +16,7 @@
   <script defer src="folded.js"></script>
   <script defer src="print.js"></script>
   <script defer src="studio.js"></script>
+  <script type="module" src="credits/maker-credit.js"></script>
 </head>
 <body>
   <svg class="symbol-library" xmlns="http://www.w3.org/2000/svg" aria-hidden="true">
@@ -95,7 +96,10 @@
         </section>
       </div>
     </div>
-    <footer class="tool-version">Version 1.0</footer>
+    <footer class="tool-version">
+      <maker-credit project="Foldform" reason="I wanted to measure an object once and print a pattern for a box that fits it. The fun part was figuring out where those extra millimetres of cardboard go when you fold it."></maker-credit>
+      <span>Version 1.1</span>
+    </footer>
   </main>
   <dialog id="guide" aria-labelledby="guide-title"><div class="guide-heading"><h2 id="guide-title">Assembly guide</h2><button class="icon-button" id="guide-close" aria-label="Close guide"><svg class="icon"><use href="#i-x"/></svg></button></div>
     <ol class="guide-steps">

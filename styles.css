@@ -41,7 +41,8 @@ h1,h2,h3,p { margin:0 }
 .primary:hover { background:#f6c783 }
 .primary .icon { width:18px; height:18px; stroke-width:1.8 }
 .workbench { display:grid; grid-template-columns:clamp(264px,22vw,324px) minmax(0,1fr); align-items:start; gap:var(--panel-gap); padding-block:var(--gutter) }
-.tool-version { padding-bottom:var(--gutter); color:var(--muted); font:.74rem var(--mono); text-align:right }
+.tool-version { display:flex; align-items:center; justify-content:space-between; flex-wrap:wrap; gap:8px; padding-bottom:var(--gutter); color:var(--muted); font:.74rem var(--mono) }
+.tool-version maker-credit { --credit-panel:var(--panel); --credit-text:var(--text); --credit-accent:var(--gold) }
 .sidebar,.drawing-column { display:flex; flex-direction:column; gap:var(--panel-gap); min-width:0 }
 .panel,.result-strip { background:var(--panel); border:1px solid var(--line); border-radius:12px; overflow:hidden }
 .panel-heading { display:flex; align-items:center; justify-content:space-between; gap:10px; height:58px; padding:0 20px; border-bottom:1px solid var(--line) }

@@ -1,5 +1,7 @@
 # Foldform
 
+[![Launch Foldform](https://img.shields.io/badge/Launch-Foldform-edb665?style=for-the-badge)](https://foldform.mvaneijgen.nl/)
+
 Make a printable template for a one-piece cardboard box with double-thick walls. Enter the inside dimensions and board thickness to see the folded box, the flat cutting pattern, and how much cardboard you need.
 
 ![Foldform showing box dimensions, a folded preview, and a flat cutting template](docs/foldform.jpg)

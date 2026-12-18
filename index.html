@@ -1,0 +1,102 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="theme-color" content="#141515">
+  <meta name="description" content="Design and print a one-piece cardboard box template with double walls and corner glue tabs.">
+  <title>Foldform · Box generator</title>
+  <link rel="icon" href="mark.svg" type="image/svg+xml">
+  <link rel="stylesheet" href="styles.css">
+  <link rel="stylesheet" href="print.css">
+  <script defer src="template.js"></script>
+  <script defer src="folded.js"></script>
+  <script defer src="print.js"></script>
+  <script defer src="studio.js"></script>
+</head>
+<body>
+  <svg class="symbol-library" xmlns="http://www.w3.org/2000/svg" aria-hidden="true">
+    <symbol id="i-book" viewBox="0 0 24 24"><path d="M12 5.5c-2.8-1.6-5.7-1.8-9-.9v14c3.4-.9 6.4-.6 9 1 2.6-1.6 5.6-1.9 9-1v-14c-3.3-.9-6.2-.7-9 .9Zm0 0v14"/></symbol>
+    <symbol id="i-print" viewBox="0 0 24 24"><path d="M7 8V3h10v5M7 17H4a1 1 0 0 1-1-1v-6a2 2 0 0 1 2-2h14a2 2 0 0 1 2 2v6a1 1 0 0 1-1 1h-3M7 14h10v7H7zM17.5 11h.5"/></symbol>
+    <symbol id="i-sliders" viewBox="0 0 24 24"><path d="M3 7h8m4 0h6M3 17h3m4 0h11"/><circle cx="13" cy="7" r="2"/><circle cx="8" cy="17" r="2"/></symbol>
+    <symbol id="i-reset" viewBox="0 0 24 24"><path d="M4 10a8 8 0 1 1 1.8 7.3M4 4v6h6"/></symbol>
+    <symbol id="i-plan" viewBox="0 0 24 24"><path d="M8 3h8v5h5v8h-5v5H8v-5H3V8h5z"/><path stroke-dasharray="2 2" d="M8 8h8v8H8z"/></symbol>
+    <symbol id="i-expand" viewBox="0 0 24 24"><path d="M8 4H4v4m12-4h4v4M4 16v4h4m12-4v4h-4"/></symbol>
+    <symbol id="i-fit" viewBox="0 0 24 24"><path d="M8 4H4v4m12-4h4v4M4 16v4h4m12-4v4h-4M9 9h6v6H9z"/></symbol>
+    <symbol id="i-box" viewBox="0 0 24 24"><path d="m3 7 9-4.5L21 7v10l-9 4.5L3 17zM3 7l9 4.5L21 7m-9 4.5v10"/></symbol>
+    <symbol id="i-layers" viewBox="0 0 24 24"><path d="m2 8 10-5 10 5-10 5zM2 12l10 5 10-5M2 16l10 5 10-5"/></symbol>
+    <symbol id="i-ruler" viewBox="0 0 24 24"><path d="m3 16 13-13 5 5L8 21zM7 12l2 2m1-5 2 2m1-5 2 2"/></symbol>
+    <symbol id="i-x" viewBox="0 0 24 24"><path d="m6 6 12 12M18 6 6 18"/></symbol>
+  </svg>
+  <header class="topbar"><div class="topbar-inner">
+    <div class="brand"><img src="mark.svg" width="38" height="38" alt=""><span>Foldform</span></div>
+    <button class="guide-button" id="guide-open"><svg class="icon"><use href="#i-book"/></svg>Assembly guide</button>
+  </div></header>
+  <main>
+    <div class="intro">
+      <div><h1>Box generator</h1><p>Design a one-piece cardboard box with double-thick walls.</p></div>
+      <button class="primary" id="print-open"><svg class="icon"><use href="#i-print"/></svg>Print template</button>
+    </div>
+    <div class="workbench">
+      <div class="sidebar">
+        <section class="panel parameters" aria-labelledby="settings-title">
+          <div class="panel-heading"><h2 id="settings-title"><svg class="icon"><use href="#i-sliders"/></svg>Box settings</h2><button class="icon-button" id="reset" title="Reset box settings" aria-label="Reset box settings"><svg class="icon"><use href="#i-reset"/></svg></button></div>
+          <div class="settings-section">
+            <h3>Interior dimensions</h3>
+            <div class="dimension-rows" id="size-inputs"></div>
+          </div>
+          <div class="settings-section material">
+            <h3>Board thickness</h3>
+            <div id="presets" role="group" aria-label="Board thickness presets"></div>
+            <div id="material-note" class="material-note"></div>
+            <div id="custom-row" hidden></div>
+          </div>
+        </section>
+        <section class="panel folded-card" aria-labelledby="folded-title">
+          <div class="folded-caption"><h2 id="folded-title">Folded preview</h2><span id="folded-caption"></span></div>
+          <svg id="folded-art"></svg>
+        </section>
+      </div>
+      <div class="drawing-column">
+        <section class="panel preview" id="preview" aria-labelledby="preview-title">
+          <div class="panel-heading preview-heading">
+            <h2 id="preview-title"><svg class="icon accent"><use href="#i-plan"/></svg>Template preview</h2>
+            <div class="preview-tools"><label class="toggle-label"><input type="checkbox" id="dimensions" checked><span class="switch" aria-hidden="true"></span>Dimensions</label><span class="divider"></span><button class="icon-button" id="expand" title="Expand preview" aria-label="Expand preview" aria-pressed="false"><svg class="icon"><use href="#i-expand"/></svg></button></div>
+          </div>
+          <div class="drawing-area" id="drawing-area" tabindex="0" aria-label="Template drawing. Use arrow keys to pan when zoomed in.">
+            <div id="drawing"></div>
+            <div class="axis-mark" aria-hidden="true"><svg viewBox="0 0 42 39"><path d="M8 3v26h26m-29-22 3-4 3 4m19 19 4 3-4 3"/><text x="14" y="9">Y</text><text x="32" y="22">X</text></svg></div>
+            <div class="zoom-tools" aria-label="Preview zoom"><button id="zoom-out" aria-label="Zoom out">−</button><output id="zoom-level">100%</output><button id="zoom-in" aria-label="Zoom in">+</button><span></span><button id="fit" title="Fit to view" aria-label="Fit to view"><svg class="icon"><use href="#i-fit"/></svg></button></div>
+            <div class="error" id="template-error" role="alert" hidden></div>
+          </div>
+          <div class="legend"><span><i class="legend-cut"></i>Cut line</span><span><i class="legend-fold"></i>Fold line</span><span><i class="legend-glue"></i>Glue tab</span><span><i class="legend-waste"></i>Cut away</span></div>
+        </section>
+        <div class="result-strip">
+          <div class="result"><div class="result-icon"><svg class="icon"><use href="#i-layers"/></svg></div><div><h3>Required sheet size</h3><output id="sheet-size">—</output></div></div>
+          <div class="result"><div class="result-icon"><svg class="icon"><use href="#i-box"/></svg></div><div><h3>Interior volume</h3><output id="volume">—</output></div></div>
+        </div>
+        <section class="panel panel-dimensions" id="panel-dimensions" aria-labelledby="panel-dimensions-title" hidden>
+          <h2 id="panel-dimensions-title"><svg class="icon" aria-hidden="true"><use href="#i-ruler"/></svg>Panel dimensions</h2>
+          <p>Inner and outer flaps have the same size and share one fold line.</p>
+          <table>
+            <thead><tr><th scope="col">Panel</th><th scope="col">Flat size (mm)</th></tr></thead>
+            <tbody>
+              <tr><th scope="row">Length-side flaps</th><td id="length-panel"></td></tr>
+              <tr><th scope="row">Width-side flaps</th><td id="width-panel"></td></tr>
+              <tr><th scope="row">Corner glue tabs</th><td id="corner-panel"></td></tr>
+            </tbody>
+          </table>
+        </section>
+      </div>
+    </div>
+  </main>
+  <dialog id="guide" aria-labelledby="guide-title"><div class="guide-heading"><h2 id="guide-title">Assembly guide</h2><button class="icon-button" id="guide-close" aria-label="Close guide"><svg class="icon"><use href="#i-x"/></svg></button></div>
+    <ol class="guide-steps">
+      <li><div><strong>Cut the blank</strong><p>Start with a rectangle the size shown under Required sheet size. Cut along the solid cut lines and remove the areas marked Cut away. Cut the slit beside each square glue tab, leaving its dashed hinge attached.</p></div></li>
+      <li><div><strong>Score the folds</strong><p>Lightly crease each dashed fold line with a blunt tool and a straightedge.</p></div></li>
+      <li><div><strong>Raise the walls</strong><p>Lift the four outer walls along the edges of the base. Bend each square tab around its corner so it lies against the inside of the neighboring wall.</p></div></li>
+      <li><div><strong>Glue the corners</strong><p>Glue the tabs in place. Fold each inner flap down along the line it shares with the outer wall, trapping the tabs between the layers. Press until set.</p></div></li>
+    </ol><div class="guide-tip">Test-fold before gluing. Thick board can make the full-width inner flaps meet tightly at the corners. If they buckle, trim the contacting edges just enough for the flaps to sit flat.</div>
+  </dialog>
+</body>
+</html>

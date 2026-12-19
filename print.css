@@ -80,3 +80,5 @@
   .bp-pages > svg { display: block; max-width: none; margin: 0; break-inside: avoid; break-after: page; }
   .bp-pages > svg:last-child { break-after: auto; }
 }
+
+@media print { .tool-guide { display: none; } }
